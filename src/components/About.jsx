@@ -1,6 +1,6 @@
 import { profile } from '../content.js'
 import { Window } from './ui.jsx'
-import { Skyline, SleepyCats } from './Pixel.jsx'
+import { Skyline, DeskPets } from './Pixel.jsx'
 
 export default function About() {
   return (
@@ -30,7 +30,7 @@ export default function About() {
 
       <div className="container about-wrap">
         <article className="card about-card">
-          <SleepyCats />
+          <DeskPets />
           <h2 className="about-title">About me</h2>
           <p>{profile.bio}</p>
           <p className="degree-line">

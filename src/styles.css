@@ -391,15 +391,42 @@ svg { display: block; }
 
 .about-wrap { position: relative; margin-top: -120px; padding-bottom: 24px; }
 .about-card { position: relative; padding-top: 32px; }
+/* Cats stroll along the card's top edge and disappear behind the mug. */
 .pets {
   position: absolute;
+  left: 0;
   right: 28px;
-  top: -50px;
+  top: -60px;
+  height: 60px;
   display: flex;
+  justify-content: flex-end;
   align-items: flex-end;
-  gap: 4px;
+  pointer-events: none;
 }
-.pets .mug { margin-left: 10px; }
+.pets .mug { position: relative; z-index: 1; }
+.cat-track {
+  position: absolute;
+  left: 0;
+  right: 25px;
+  bottom: 0;
+  height: 55px;
+  overflow: hidden;
+}
+.walker {
+  position: absolute;
+  bottom: 0;
+  left: -95px;
+  animation: walk 26s linear infinite;
+}
+.walker-2 { animation-delay: -11s; }
+@keyframes walk {
+  from { left: -95px; }
+  to { left: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walker-1 { left: 12%; }
+  .walker-2 { left: 45%; }
+}
 .about-title {
   font-family: var(--font-pixel);
   font-weight: 500;
@@ -421,7 +448,9 @@ svg { display: block; }
   .hero-photo { width: 170px; order: -1; justify-self: start; rotate: -2deg; }
   .window-body { padding: 22px; }
   .about-wrap { margin-top: -110px; }
-  .pets { right: 12px; top: -50px; }
+  .pets { right: 14px; }
+  .walker { animation-duration: 16s; }
+  .walker-2 { animation-delay: -7s; }
 }
 
 /* ---------- Sections ---------- */

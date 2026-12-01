@@ -1,4 +1,6 @@
-// Small hand-made pixel art pieces: a dusk skyline, two cats, and a coffee mug.
+import { useEffect, useState } from 'react'
+
+// Small hand-made pixel art pieces: a dusk skyline, walking cats, and a steaming mug.
 
 // Deterministic random numbers so the skyline looks the same on every load.
 function rng(seed) {
@@ -89,22 +91,45 @@ export function PixelArt({ rows, palette, size = 4, flip = false, className = ''
   )
 }
 
-const cat = [
-  '.o....o...........',
-  '.oo..oo...........',
-  '.owoowo.ooooooo...',
-  'owwwwwwwwwwwwwwwo.',
-  'owewwewwwwwwwwwwwo',
-  'owwppwwwwwwwwwwwwo',
-  'owwwwwwwwwwwwwwwwo',
-  '.owwwwwwwwwwwwwwso',
-  '..owwwwwwwwwwsssso',
-  '...ooooooooooooooo',
+// Steps through animation frames; stays on the first frame for reduced-motion users.
+function useFrame(count, ms) {
+  const [frame, setFrame] = useState(0)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const id = setInterval(() => setFrame((f) => (f + 1) % count), ms)
+    return () => clearInterval(id)
+  }, [count, ms])
+  return frame
+}
+
+// Side-view cat facing right. Two frames swap the legs to make a walk cycle.
+const catBody = [
+  '............o...o.',
+  '............oo.oo.',
+  'o...........owwwwo',
+  'o...........owewwo',
+  'o..oooooooooowwwwp',
+  '.oowwwwwwwwwwwwwwo',
+  '..owwwwwwwwwwwwwo.',
+  '..owwwwwwwwwwwwwo.',
+  '..ooooooooooooooo.',
+]
+const catFrames = [
+  [...catBody, '...o..o.....o..o..', '...o..o.....o..o..'],
+  [...catBody, '..o....o...o....o.', '.o......o.o......o'],
 ]
 
-const mug = [
-  '..m.m.....',
-  '...m.m....',
+function WalkingCat({ palette, className }) {
+  const frame = useFrame(2, 200)
+  return (
+    <div className={`walker ${className}`}>
+      <PixelArt rows={catFrames[frame]} size={5} palette={palette} />
+    </div>
+  )
+}
+
+// Mug with wisps of steam that rise and sway.
+const mugBody = [
   'oooooooo..',
   'occccccooo',
   'owwwwwwo.o',
@@ -113,22 +138,46 @@ const mug = [
   'owwwwwwo..',
   '.oooooo...',
 ]
+const STEAM_ROWS = 5
+const mugFrames = Array.from({ length: 4 }, (_, k) => {
+  const rows = []
+  for (let r = 0; r < STEAM_ROWS; r++) {
+    const row = Array(10).fill('.')
+    const rise = (r + k) % 4
+    // Each wisp drifts sideways as it rises and breaks up near the top.
+    if (rise !== 3) row[2 + ((r + k) % 2)] = r === 0 ? 'n' : 'm'
+    if ((r + k + 2) % 4 !== 3) row[5 + ((r + k + 1) % 2)] = r === 0 ? 'n' : 'm'
+    rows.push(row.join(''))
+  }
+  return [...rows, ...mugBody]
+})
 
-export function SleepyCats() {
+function CoffeeMug() {
+  const frame = useFrame(mugFrames.length, 260)
+  return (
+    <PixelArt
+      rows={mugFrames[frame]}
+      size={5}
+      className="mug"
+      palette={{ o: '#4a3d6e', w: '#ffffff', c: '#6b4a3a', m: '#7fe0c4', n: '#c4f5e5' }}
+    />
+  )
+}
+
+export function DeskPets() {
   return (
     <div className="pets" aria-hidden="true">
-      <PixelArt
-        rows={cat}
-        size={5}
-        palette={{ o: '#8a76b8', w: '#fbf8ff', s: '#ddd3f0', e: '#5b4a86', p: '#f2a7c3' }}
-      />
-      <PixelArt
-        rows={cat}
-        size={5}
-        flip
-        palette={{ o: '#1f1830', w: '#3d3160', s: '#2c2346', e: '#7ff0cc', p: '#b07aa0' }}
-      />
-      <PixelArt rows={mug} size={5} className="mug" palette={{ o: '#4a3d6e', w: '#ffffff', c: '#6b4a3a', m: '#7fe0c4' }} />
+      <div className="cat-track">
+        <WalkingCat
+          className="walker-1"
+          palette={{ o: '#8a76b8', w: '#fbf8ff', e: '#5b4a86', p: '#f2a7c3' }}
+        />
+        <WalkingCat
+          className="walker-2"
+          palette={{ o: '#1f1830', w: '#3d3160', e: '#7ff0cc', p: '#b07aa0' }}
+        />
+      </div>
+      <CoffeeMug />
     </div>
   )
 }
