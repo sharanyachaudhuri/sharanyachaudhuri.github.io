@@ -391,7 +391,7 @@ svg { display: block; }
 
 .about-wrap { position: relative; margin-top: -120px; padding-bottom: 24px; }
 .about-card { position: relative; padding-top: 32px; }
-/* Cats stroll along the card's top edge and disappear behind the mug. */
+/* Cats pace along the card's top edge; the game loop in Pixel.jsx moves them. */
 .pets {
   position: absolute;
   left: 0;
@@ -406,27 +406,53 @@ svg { display: block; }
 .pets .mug { position: relative; z-index: 1; }
 .cat-track {
   position: absolute;
-  left: 0;
+  left: 12px;
   right: 25px;
   bottom: 0;
   height: 55px;
-  overflow: hidden;
 }
 .walker {
   position: absolute;
   bottom: 0;
-  left: -95px;
-  animation: walk 26s linear infinite;
+  left: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform;
 }
-.walker-2 { animation-delay: -11s; }
-@keyframes walk {
-  from { left: -95px; }
-  to { left: 100%; }
+.walker svg { transition: transform 0.15s; }
+.walker:hover svg { transform: translateY(-2px); }
+.walker:focus-visible { outline-offset: 2px; }
+.walker.is-scared { z-index: 2; }
+.walker.is-scared svg { animation: hop 0.55s steps(6) both; }
+@keyframes hop {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-2px, -16px); }
+  40% { transform: translate(2px, -12px); }
+  60% { transform: translate(-2px, -4px); }
+  80% { transform: translate(2px, 0); }
+  100% { transform: translate(0, 0); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .walker-1 { left: 12%; }
-  .walker-2 { left: 45%; }
+.bang {
+  position: absolute;
+  left: 50%;
+  top: -34px;
+  translate: -50% 0;
+  min-width: 22px;
+  padding: 0 6px;
+  background: var(--surface);
+  border: 2px solid var(--plum);
+  color: var(--plum);
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: 2px 2px 0 var(--mint);
+  animation: pop 0.2s steps(2) both;
 }
+@keyframes pop { from { scale: 0.4; } to { scale: 1; } }
 .about-title {
   font-family: var(--font-pixel);
   font-weight: 500;
@@ -449,8 +475,6 @@ svg { display: block; }
   .window-body { padding: 22px; }
   .about-wrap { margin-top: -110px; }
   .pets { right: 14px; }
-  .walker { animation-duration: 16s; }
-  .walker-2 { animation-delay: -7s; }
 }
 
 /* ---------- Sections ---------- */
