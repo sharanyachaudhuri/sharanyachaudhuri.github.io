@@ -14,6 +14,19 @@ export function Section({ id, title, intro, children, tint = false }) {
   )
 }
 
+// A retro desktop-style window with a title bar.
+export function Window({ title, className = '', children }) {
+  return (
+    <div className={`window ${className}`}>
+      <div className="window-bar" aria-hidden="true">
+        <span className="window-dots"><i /><i /><i /></span>
+        <span className="window-title">{title}</span>
+      </div>
+      <div className="window-body">{children}</div>
+    </div>
+  )
+}
+
 export function Tag({ children, tone = 'lilac' }) {
   return <span className={`tag tag-${tone}`}>{children}</span>
 }

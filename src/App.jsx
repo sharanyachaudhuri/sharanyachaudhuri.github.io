@@ -6,6 +6,7 @@ import CaseStudies from './components/CaseStudies.jsx'
 import Projects from './components/Projects.jsx'
 import Resume from './components/Resume.jsx'
 import Contact from './components/Contact.jsx'
+import { Skyline } from './components/Pixel.jsx'
 import { profile } from './content.js'
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
         <Resume />
         <Contact />
       </main>
+      <Skyline className="footer-skyline" />
       <footer className="footer">
         <div className="container footer-inner">
           <span>© {new Date().getFullYear()} {profile.name}</span>
